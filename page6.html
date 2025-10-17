@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เว็บนี้เพื่อเเฟนของเค้าเพียงผู้เดียว💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page6">
+  <div class="container fade-in">
+    <h1>อ่านดูสิครับเตง💞</h1>
+
+    <textarea id="loveNote" placeholder="เค้ารักอ้วนๆ ขอให้อ้วนหายป่วยไวๆนะคะ อยากมีเงินเยอะๆพาอ้วนไปเที่ยว ไปหาของกิงกันจุกๆ เค้ารักอ้วนมากงับ เค้ารักอ้วนมากขึ้นตั้งเเต่วันเเรกที่เจอ ไม่มีวันไหนไม่รักเลย เค้าคิดถึงอ้วนเเทบทุกวัน อยู่สร้างอนาคตไปด้วยกันก่อน ฉะนั้นรีบหายป่วยได้เเย้ว พักผ่อนเยอะๆ กินข้าวกินอะไรด้วย อย่าดื้อนะคะคนเก่งของเค้า"></textarea>
+
+    <div style="margin-top:20px;">
+      <button id="saveNote" class="btn">บันทึกข้อความ 💾</button>
+      <button id="toggleMusic" class="btn">เปิดเพลง 🎵</button>
+    </div>
+
+    <p style="margin-top:25px;"><a href="index.html" class="btn">กลับไปหน้าแรก 💫</a></p>
+  </div>
+
+  <audio id="bgMusic" src="music/sing.mp4" loop></audio>
+
+  <script>
+    const noteArea = document.getElementById("loveNote");
+    const saveBtn = document.getElementById("saveNote");
+    const toggleBtn = document.getElementById("toggleMusic");
+    const bgMusic = document.getElementById("bgMusic");
+
+    // โหลดข้อความที่บันทึกไว้
+    noteArea.value = localStorage.getItem("loveNote") || "";
+
+    saveBtn.onclick = () => {
+      localStorage.setItem("loveNote", noteArea.value);
+      alert("บันทึกข้อความเรียบร้อยแล้ว 💖");
+    };
+
+    toggleBtn.onclick = () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        toggleBtn.textContent = "หยุดเพลง 🎶";
+      } else {
+        bgMusic.pause();
+        toggleBtn.textContent = "เปิดเพลง 🎵";
+      }
+    };
+  </script>
+
+  <style>
+    textarea {
+      width: 80%;
+      height: 250px;
+      border-radius: 20px;
+      border: 2px solid pink;
+      padding: 15px;
+      font-size: 1.1em;
+      resize: none;
+      background: rgba(255, 240, 245, 0.8);
+      box-shadow: 0 4px 10px rgba(255, 192, 203, 0.3);
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เวลาที่เราอยู่ด้วยกัน 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page4">
+  <div class="sparkle"></div>
+  <div class="container fade-in">
+    <h1>เวลาที่เราอยู่ด้วยกัน 💖</h1>
+
+    <div class="timer">
+      <div class="time-block">
+        <div id="years" class="time-value">0</div>
+        <div class="time-label">Years</div>
+      </div>
+      <div class="time-block">
+        <div id="months" class="time-value">0</div>
+        <div class="time-label">Months</div>
+      </div>
+      <div class="time-block">
+        <div id="days" class="time-value">0</div>
+        <div class="time-label">Days</div>
+      </div>
+      <div class="time-block">
+        <div id="hours" class="time-value">0</div>
+        <div class="time-label">Hours</div>
+      </div>
+      <div class="time-block">
+        <div id="minutes" class="time-value">0</div>
+        <div class="time-label">Minutes</div>
+      </div>
+      <div class="time-block">
+        <div id="seconds" class="time-value">0</div>
+        <div class="time-label">Seconds</div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;">ตั้งแต่วันที่เราเริ่มคบกัน 💞</p>
+    <a href="index.html" class="btn">กลับไปหน้าแรก 💫</a>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // 💕 วันที่และเวลาที่เริ่มคบกัน
+    const startDate = new Date("2024-11-09T19:30:30");
+
+    function updateTimer() {
+      const now = new Date();
+
+      // คำนวณต่างๆ
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
+
+      // จัดการกรณีติดลบ (borrow)
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+
+      const daysInLastMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      if (days < 0) {
+        days += daysInLastMonth;
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      // อัปเดตตัวเลข
+      document.getElementById("years").textContent = years;
+      document.getElementById("months").textContent = months;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+</body>
+</html>

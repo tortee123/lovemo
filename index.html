@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รักเธอสุดหัวใจ 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --------------------------
+       Section ทุกหน้ากลางจอ
+    -------------------------- */
+    section {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      text-align: center;
+    }
+    section.active { 
+      display: flex; 
+      animation: fadeIn 1s ease forwards; 
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --------------------------
+       ปุ่มทั่วไป
+    -------------------------- */
+    .btn {
+      background: #ff80a9;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 1.5rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover {
+      background: #ffb3c6;
+      transform: scale(1.08);
+    }
+
+    /* --------------------------
+       หน้า 7: memory-container + canvas
+    -------------------------- */
+    #page7 {
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+    }
+    #page7 .memory-container {
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 40px 30px;
+      box-shadow: 0 0 40px rgba(255, 192, 203, 0.5);
+      backdrop-filter: blur(10px);
+      z-index: 1;
+    }
+    #heartCanvas {
+      position: absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .glow-text {
+      font-size: 2.2em;
+      color: #fff0f5;
+      text-shadow: 0 0 20px #ff9ebb, 0 0 30px #ffc1e3;
+    }
+    .memory-box {
+      font-size: 1.3em;
+      line-height: 1.8;
+      margin-top: 20px;
+      min-height: 90px;
+      color: #fff;
+    }
+
+    textarea {
+      width: 90%;
+      max-width: 500px;
+      padding: 15px;
+      border-radius: 15px;
+      border: 2px solid #ff80a9;
+      font-size: 1em;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- หน้า 1 -->
+  <section id="page1" class="active">
+    <div class="container fade-in">
+      <h1>สวัสดีครับอ้วน 💕</h1>
+      <p class="typing">ไปดูเร็วๆ...</p>
+      <button class="btn" onclick="nextPage()">คลิกตรงนี้จิ💌</button>
+    </div>
+  </section>
+
+  <!-- หน้า 2 -->
+  <section id="page2">
+    <div class="container fade-in">
+      <h1>นี่คือคนที่เค้ารักที่สุดเลยนะ 💖</h1>
+      <img src="love.jpg" alt="รูปของเรา" class="photo" style="max-width:300px; border-radius:20px; margin-top:20px;">
+      <p class="message typing">
+        ไม่ว่าจะวันไหน เค้าก็ยังรักเธอเหมือนเดิมทุกวัน 💘
+      </p>
+      <button class="btn" onclick="toggleMusic()">🎵 เปิด / ปิด เพลง</button>
+      <button class="btn" onclick="nextPage()">ไปกันต่ออออ</button>
+    </div>
+    <audio id="bg-music" src="song.mp4" loop></audio>
+  </section>
+
+  <!-- หน้า 3 -->
+  <section id="page3">
+    <div class="container fade-in">
+      <h1>รักอ้วนนะคับบ อิอิ💖</h1>
+      <p class="typing">เค้าสัญญาจะอยู่ข้าง ๆ เธอตลอดไป 💞</p>
+      <button class="btn" onclick="nextPage()">ดูเวลาที่เราอยู่ด้วยกัน ⏳</button>
+      <button class="btn" onclick="prevPage()">จะ(กลับไปหน้าเเรก)จริงๆหรอ💫</button>
+    </div>
+  </section>
+
+  <!-- หน้า 4: นับเวลา -->
+  <section id="page4">
+    <div class="container fade-in">
+      <h1>เวลาที่เราอยู่ด้วยกัน 💖</h1>
+      <div class="timer" style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+        <div class="time-block"><div id="years" class="time-value">0</div><div class="time-label">ปี</div></div>
+        <div class="time-block"><div id="months" class="time-value">0</div><div class="time-label">เดือน</div></div>
+        <div class="time-block"><div id="days" class="time-value">0</div><div class="time-label">วัน</div></div>
+        <div class="time-block"><div id="hours" class="time-value">0</div><div class="time-label">ชั่วโมง</div></div>
+        <div class="time-block"><div id="minutes" class="time-value">0</div><div class="time-label">นาที</div></div>
+        <div class="time-block"><div id="seconds" class="time-value">0</div><div class="time-label">วินาที</div></div>
+      </div>
+      <button class="btn" onclick="nextPage()">กดตรงนี้ต่อเยย💓</button>
+      <button class="btn" onclick="prevPage()">อันนี้ย้อนหน้านะเตงง⏪</button>
+    </div>
+  </section>
+
+  <!-- หน้า 5: หัวใจลอย -->
+  <section id="page5">
+    <div class="container fade-in">
+      <h1>คิดถึง💕</h1>
+      <p>กดตรงไหนก็ได้บนหน้าจอ ลองกดดูวว💗</p>
+      <button class="btn" onclick="nextPage()">ไปหน้าถัดไป 🎶</button>
+      <button class="btn" onclick="prevPage()">ไม่ให้ย้อนหน้ากดไปต่อซะ⏪</button>
+    </div>
+  </section>
+
+  <!-- หน้า 6: พื้นที่เขียนข้อความ + เพลง -->
+  <section id="page6">
+    <div class="container fade-in">
+      <h1>อ่านดูสิครับเตง💞</h1>
+      <textarea id="loveNote" placeholder="เค้ารักอ้วนๆ ขอให้อ้วนหายป่วยไวๆนะคะ อยากมีเงินเยอะๆพาอ้วนไปเที่ยว ไปหาของกิงกันจุกๆ เค้ารักอ้วนมากงับ เค้ารักอ้วนมากขึ้นตั้งเเต่วันเเรกที่เจอ ไม่มีวันไหนไม่รักเลย เค้าคิดถึงอ้วนเเทบทุกวัน อยู่สร้างอนาคตไปด้วยกันก่อน ฉะนั้นรีบหายป่วยได้เเย้ว พักผ่อนเยอะๆ กินข้าวกินอะไรด้วย อย่าดื้อนะคะคนเก่งของเค้า"></textarea>
+      <div style="margin-top:20px;">
+        <button id="saveNote" class="btn">คัดลอกข้อความ 💾</button>
+        <button id="togglePage6Music" class="btn">เปิดเพลง 🎵</button>
+      </div>
+      <button class="btn" onclick="nextPage()">ไปกันต่อครับเตงง💫</button>
+      <button class="btn" onclick="prevPage()">จะกลับไปก่อนหน้าจริงหรออ⏪</button>
+    </div>
+    <audio id="bgMusic6" src="music/sing.mp4" loop></audio>
+  </section>
+
+  <!-- หน้า 7: ความทรงจำ + canvas -->
+  <section id="page7">
+    <canvas id="heartCanvas"></canvas>
+    <div class="memory-container fade-in">
+      <h1 class="glow-text">ความทรงจำของเรา 💫</h1>
+      <div class="memory-box" id="memoryBox"></div>
+      <button class="btn" onclick="restart()">กลับไปหน้าแรก 💖</button>
+      <button class="btn" onclick="prevPage()">กลับไปก่อนหน้า ⏪</button>
+    </div>
+  </section>
+
+  <script>
+    // --------------------------
+    // การเปลี่ยนหน้า
+    // --------------------------
+    let currentPage = 1;
+    const totalPages = 7;
+
+    function showPage(page){
+      for(let i=1;i<=totalPages;i++){
+        document.getElementById(`page${i}`).classList.remove("active");
+      }
+      document.getElementById(`page${page}`).classList.add("active");
+      currentPage = page;
+    }
+    function nextPage(){if(currentPage<totalPages) showPage(currentPage+1);}
+    function prevPage(){if(currentPage>1) showPage(currentPage-1);}
+    function restart(){showPage(1);}
+
+    // --------------------------
+    // เพลงหน้า 2
+    // --------------------------
+    const bgMusic = document.getElementById("bg-music");
+    function toggleMusic(){ if(bgMusic.paused) bgMusic.play(); else bgMusic.pause(); }
+
+    // เพลงหน้า 6
+    const bgMusic6 = document.getElementById("bgMusic6");
+    const toggleBtn6 = document.getElementById("togglePage6Music");
+    toggleBtn6.onclick = ()=>{ if(bgMusic6.paused) bgMusic6.play(); else bgMusic6.pause(); }
+
+    // --------------------------
+    // นับเวลาเริ่มคบ
+    // --------------------------
+    const startDate = new Date("2024-11-09T19:30:30");
+    function updateTimer(){
+      const now = new Date();
+      let years = now.getFullYear()-startDate.getFullYear();
+      let months = now.getMonth()-startDate.getMonth();
+      let days = now.getDate()-startDate.getDate();
+      let hours = now.getHours()-startDate.getHours();
+      let minutes = now.getMinutes()-startDate.getMinutes();
+      let seconds = now.getSeconds()-startDate.getSeconds();
+
+      if(seconds<0){seconds+=60;minutes--;}
+      if(minutes<0){minutes+=60;hours--;}
+      if(hours<0){hours+=24;days--;}
+
+      const daysInLastMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      if(days<0){days+=daysInLastMonth;months--;}
+      if(months<0){months+=12;years--;}
+
+      document.getElementById("years").textContent=years;
+      document.getElementById("months").textContent=months;
+      document.getElementById("days").textContent=days;
+      document.getElementById("hours").textContent=hours;
+      document.getElementById("minutes").textContent=minutes;
+      document.getElementById("seconds").textContent=seconds;
+    }
+    setInterval(updateTimer,1000);
+    updateTimer();
+
+    // --------------------------
+    // หน้า6 บันทึกข้อความ
+    // --------------------------
+    const noteArea=document.getElementById("loveNote");
+    const saveBtn=document.getElementById("saveNote");
+    noteArea.value=localStorage.getItem("loveNote")||"";
+    saveBtn.onclick=()=>{localStorage.setItem("loveNote",noteArea.value);alert("บันทึกข้อความเรียบร้อยแล้ว 💖");}
+
+    // --------------------------
+    // หน้า5 หัวใจลอย
+    // --------------------------
+    document.getElementById("page5").addEventListener("click",(e)=>{
+      if(e.target.tagName==="BUTTON") return;
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=e.clientX+"px";
+      heart.style.top=e.clientY+"px";
+      heart.style.position="absolute";
+      heart.style.fontSize="24px";
+      heart.style.color="#ff80a9";
+      heart.textContent="💖";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),2000);
+    });
+
+    // --------------------------
+    // หน้า7 canvas หัวใจ
+    // --------------------------
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+    let hearts = [];
+    function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+    resizeCanvas();
+    window.addEventListener("resize",resizeCanvas);
+
+    class Heart{
+      constructor(){this.x=Math.random()*canvas.width;this.y=canvas.height+20;this.size=Math.random()*10+10;this.speedY=Math.random()*0.8+0.5;this.alpha=Math.random()*0.5+0.5;this.color=`rgba(255,${150+Math.random()*80},${200+Math.random()*55},${this.alpha})`;}
+      draw(){const x=this.x,y=this.y,s=this.size;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-s/2,y-s/2,x-s,y+s/3,x,y+s);ctx.bezierCurveTo(x+s,y+s/3,x+s/2,y-s/2,x,y);ctx.fillStyle=this.color;ctx.fill();}
+      update(){this.y-=this.speedY;if(this.y<-20){this.y=canvas.height+20;this.x=Math.random()*canvas.width;}this.draw();}
+    }
+
+    function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);if(hearts.length<50)hearts.push(new Heart());hearts.forEach(h=>h.update());requestAnimationFrame(animate);}
+    animate();
+
+    // --------------------------
+    // หน้า7 ข้อความสุ่ม
+    // --------------------------
+    const messages=["💖 คิดถึงทุกวินาทีที่เราอยู่ด้วยกัน...","🌸 รอยยิ้มของเธอคือความสุขของเค้า","✨ ทุกวันมีค่าเพราะมีเธออยู่ตรงนี้","💞 เค้ารักเธอมากกว่าคำพูดจะบรรยายได้"];
+    const memoryBox=document.getElementById("memoryBox");
+    let msgIndex=0;
+    function showMessage(){memoryBox.textContent=messages[msgIndex];msgIndex=(msgIndex+1)%messages.length;setTimeout(showMessage,4000);}
+    showMessage();
+  </script>
+</body>
+</html>

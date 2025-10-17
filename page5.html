@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หัวใจของเรา 💞</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page5">
+  <div class="container fade-in">
+    <h1>หัวใจของเราลอยอยู่รอบๆ 💕</h1>
+    <p>กดตรงไหนก็ได้บนหน้าจอ จะมีหัวใจลอยขึ้นมา 💗</p>
+    <a href="page6.html" class="btn">ไปหน้าถัดไป 🎶</a>
+  </div>
+
+  <script>
+    document.body.addEventListener("click", (e) => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    });
+  </script>
+
+  <style>
+    .heart {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      background: pink;
+      clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+      animation: floatUp 2s ease-out forwards;
+      transform: translate(-50%, -50%);
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -200%) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</body>
+</html>
